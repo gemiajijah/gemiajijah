@@ -1,0 +1,713 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Gemi Ajijah</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@300;400;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Nunito', sans-serif;
+            background: #f5f0eb;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 40px 20px;
+            min-height: 100vh;
+        }
+
+        body.dark { background: #1a1614; }
+
+        /* ===== KARTU ===== */
+        .kartu {
+            max-width: 640px;
+            width: 100%;
+            background: #fff;
+            border-radius: 32px;
+            box-shadow: 0 12px 48px rgba(0,0,0,0.05);
+            overflow: hidden;
+            transition: all 0.3s;
+        }
+
+        body.dark .kartu {
+            background: #1f1c1a;
+            box-shadow: 0 12px 48px rgba(0,0,0,0.2);
+        }
+
+        /* ===== TOP BAR ===== */
+        .topbar {
+            position: fixed;
+            top: 16px;
+            right: 18px;
+            z-index: 100;
+            display: flex;
+            gap: 6px;
+            background: rgba(255,255,255,0.85);
+            backdrop-filter: blur(12px);
+            padding: 8px 12px;
+            border-radius: 40px;
+            box-shadow: 0 2px 12px rgba(0,0,0,0.04);
+        }
+
+        body.dark .topbar { background: rgba(30,25,22,0.85); }
+
+        .topbar button {
+            width: 38px;
+            height: 38px;
+            border: none;
+            border-radius: 50%;
+            font-size: 16px;
+            cursor: pointer;
+            background: #e8e0d8;
+            color: #5a4a3a;
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        body.dark .topbar button { background: #2f2a26; color: #c0b0a0; }
+
+        .topbar button:hover { transform: scale(1.08); }
+
+        .topbar button.primary { background: #4a2a22; color: #fff; }
+        body.dark .topbar button.primary { background: #5a3a2a; }
+
+        /* ===== HEADER ===== */
+        .head {
+            background: linear-gradient(135deg, #2d1f1a, #4a2a22);
+            padding: 36px 32px 28px;
+            color: #fff;
+            display: flex;
+            align-items: center;
+            gap: 24px;
+        }
+
+        body.dark .head { background: linear-gradient(135deg, #1a100e, #2a1a16); }
+
+        .icon-box {
+            width: 90px;
+            height: 90px;
+            border-radius: 24px;
+            background: rgba(255,255,255,0.08);
+            border: 2px solid rgba(255,255,255,0.12);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 42px;
+            flex-shrink: 0;
+            transition: transform 0.3s;
+        }
+
+        .icon-box:hover { transform: scale(1.06) rotate(-5deg); }
+
+        .head-text h1 {
+            font-size: 28px;
+            font-weight: 900;
+            letter-spacing: -0.3px;
+        }
+
+        .head-text .pgl { font-size: 16px; opacity: 0.7; }
+
+        .head-text .role {
+            font-size: 13px;
+            font-weight: 700;
+            opacity: 0.5;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            margin-top: 3px;
+        }
+
+        .head-kontak {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px 16px;
+            font-size: 13px;
+            opacity: 0.6;
+            margin-top: 8px;
+        }
+
+        .head-kontak span { display: flex; align-items: center; gap: 4px; }
+
+        /* ===== BODY ===== */
+        .body-kartu { padding: 28px 30px 24px; }
+
+        /* ===== ICON GRID ===== */
+        .icon-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 14px;
+            margin-bottom: 24px;
+        }
+
+        @media (max-width: 480px) {
+            .icon-grid { grid-template-columns: repeat(2, 1fr); }
+        }
+
+        .icon-item {
+            background: #f7f4f0;
+            border-radius: 20px;
+            padding: 18px 10px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.25s;
+            border: 2px solid transparent;
+        }
+
+        body.dark .icon-item { background: #262220; }
+
+        .icon-item:hover {
+            border-color: #c0a090;
+            transform: translateY(-4px);
+            box-shadow: 0 6px 20px rgba(0,0,0,0.04);
+        }
+
+        body.dark .icon-item:hover { border-color: #5a4a3a; }
+
+        .icon-item .ico {
+            font-size: 36px;
+            display: block;
+            margin-bottom: 6px;
+        }
+
+        .icon-item .label {
+            font-size: 12px;
+            font-weight: 800;
+            color: #6a5a4a;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        body.dark .icon-item .label { color: #a09080; }
+
+        /* ===== PANEL ===== */
+        .panel {
+            background: #f7f4f0;
+            border-radius: 20px;
+            padding: 22px 24px;
+            margin-bottom: 14px;
+            display: none;
+            animation: fadeSlide 0.35s ease;
+        }
+
+        body.dark .panel { background: #262220; }
+
+        .panel.active { display: block; }
+
+        @keyframes fadeSlide {
+            0% { opacity: 0; transform: translateY(12px); }
+            100% { opacity: 1; transform: translateY(0); }
+        }
+
+        .panel-title {
+            font-size: 14px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            color: #8a6a5a;
+            margin-bottom: 14px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        body.dark .panel-title { color: #a0806a; }
+
+        .panel-title::after {
+            content: '';
+            flex: 1;
+            height: 2px;
+            background: linear-gradient(90deg, #d0c0b0, transparent);
+        }
+
+        .panel p {
+            font-size: 15px;
+            color: #5a4a3a;
+            line-height: 1.8;
+            margin-bottom: 10px;
+        }
+
+        body.dark .panel p { color: #b0a090; }
+
+        .panel p:last-child { margin-bottom: 0; }
+
+        .panel p strong { color: #2a1a1a; }
+        body.dark .panel p strong { color: #d0b0a0; }
+
+        .panel .tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .panel .tag {
+            padding: 6px 16px;
+            border-radius: 30px;
+            font-size: 13px;
+            font-weight: 700;
+            background: #e8e0d8;
+            color: #5a4a3a;
+        }
+
+        body.dark .panel .tag { background: #2f2a26; color: #c0b0a0; }
+
+        .panel .tag.hobi { background: #f0e0e0; color: #8a5a5a; }
+        body.dark .panel .tag.hobi { background: #2f2020; color: #c09090; }
+
+        /* Timeline */
+        .tl-item {
+            position: relative;
+            padding: 0 0 16px 24px;
+            border-left: 2px solid #d0c0b0;
+            margin-left: 6px;
+        }
+
+        body.dark .tl-item { border-left-color: #3a2a22; }
+
+        .tl-item:last-child {
+            padding-bottom: 0;
+            border-left-color: transparent;
+        }
+
+        .tl-item::before {
+            content: '';
+            position: absolute;
+            left: -6px;
+            top: 6px;
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: #8a6a5a;
+        }
+
+        body.dark .tl-item::before { background: #a0806a; }
+
+        .tl-item h4 {
+            font-size: 16px;
+            font-weight: 800;
+            color: #2a1a1a;
+        }
+
+        body.dark .tl-item h4 { color: #d0b0a0; }
+
+        .tl-meta {
+            font-size: 13px;
+            font-weight: 700;
+            color: #8a6a5a;
+        }
+
+        body.dark .tl-meta { color: #a0806a; }
+
+        .tl-inst {
+            font-size: 13px;
+            color: #9a8a7a;
+            margin-bottom: 4px;
+        }
+
+        body.dark .tl-inst { color: #8a7a6a; }
+
+        .tl-item p { font-size: 15px !important; }
+
+        .tl-item ul { list-style: none; margin-top: 6px; }
+
+        .tl-item ul li {
+            font-size: 14px;
+            color: #5a4a3a;
+            padding-left: 18px;
+            position: relative;
+            margin-bottom: 4px;
+        }
+
+        body.dark .tl-item ul li { color: #b0a090; }
+
+        .tl-item ul li::before {
+            content: '·';
+            position: absolute;
+            left: 0;
+            color: #8a6a5a;
+            font-weight: 700;
+            font-size: 18px;
+        }
+
+        .info-row {
+            display: flex;
+            gap: 10px;
+            font-size: 14px;
+            color: #5a4a3a;
+            padding: 6px 0;
+            border-bottom: 1px solid rgba(0,0,0,0.03);
+        }
+
+        body.dark .info-row { color: #b0a090; border-bottom-color: rgba(255,255,255,0.03); }
+
+        .info-row:last-child { border-bottom: none; }
+
+        .info-row .lbl {
+            font-weight: 700;
+            min-width: 60px;
+            color: #8a6a5a;
+        }
+
+        body.dark .info-row .lbl { color: #a0806a; }
+
+        /* ===== FOOTER ===== */
+        .footer {
+            text-align: center;
+            font-size: 12px;
+            color: #b0a090;
+            padding: 16px 0 6px;
+        }
+
+        /* ===== PRINT ===== */
+        @media print {
+            .topbar { display: none !important; }
+            body { background: #fff !important; padding: 20px !important; }
+            .kartu { box-shadow: none !important; border: 1px solid #ddd !important; }
+            .head { background: #2d1f1a !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+            .panel { display: block !important; }
+            .icon-item { cursor: default !important; }
+        }
+
+        @media (max-width: 500px) {
+            body { padding: 24px 12px; }
+            .head { padding: 24px 18px 20px; gap: 16px; }
+            .icon-box { width: 70px; height: 70px; font-size: 32px; }
+            .head-text h1 { font-size: 22px; }
+            .head-text .pgl { font-size: 14px; }
+            .body-kartu { padding: 20px 16px 18px; }
+            .icon-grid { gap: 10px; }
+            .icon-item { padding: 14px 8px; }
+            .icon-item .ico { font-size: 28px; }
+            .panel { padding: 16px 18px; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="topbar">
+        <button id="darkBtn">🌙</button>
+        <button id="printBtn" class="primary">🖨️</button>
+        <button id="topBtn">⬆</button>
+    </div>
+
+    <div class="kartu">
+
+        <!-- ===== HEADER ===== -->
+        <div class="head">
+            <div class="icon-box">🎤</div>
+            <div class="head-text">
+                <h1>Gemi Ajijah</h1>
+                <div class="pgl">✨ Panggilan <strong>Gemi</strong></div>
+                <div class="role">Mahasiswa Sistem Komputer · Multimedia · Pelayanan Publik</div>
+                <div class="head-kontak">
+                    <span>📍 Serang, Banten</span>
+                    <span>📞 0838-1371-6502</span>
+                    <span>✉️ gemiajijah054@gmail.com</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- ===== BODY ===== -->
+        <div class="body-kartu">
+
+            <!-- ICON GRID -->
+            <div class="icon-grid">
+                <div class="icon-item" onclick="showPanel('panel-profil')">
+                    <span class="ico">👤</span>
+                    <span class="label">Profil</span>
+                </div>
+                <div class="icon-item" onclick="showPanel('panel-hobi')">
+                    <span class="ico">🎯</span>
+                    <span class="label">Hobi</span>
+                </div>
+                <div class="icon-item" onclick="showPanel('panel-skill')">
+                    <span class="ico">⚡</span>
+                    <span class="label">Keahlian</span>
+                </div>
+                <div class="icon-item" onclick="showPanel('panel-pend')">
+                    <span class="ico">🎓</span>
+                    <span class="label">Pendidikan</span>
+                </div>
+                <div class="icon-item" onclick="showPanel('panel-pkl')">
+                    <span class="ico">💼</span>
+                    <span class="label">PKL</span>
+                </div>
+                <div class="icon-item" onclick="showPanel('panel-org')">
+                    <span class="ico">🎵</span>
+                    <span class="label">Organisasi</span>
+                </div>
+                <div class="icon-item" onclick="showPanel('panel-info')">
+                    <span class="ico">📌</span>
+                    <span class="label">Info</span>
+                </div>
+                <div class="icon-item" onclick="showPanel('panel-kontak')">
+                    <span class="ico">📞</span>
+                    <span class="label">Kontak</span>
+                </div>
+            </div>
+
+            <!-- ===== PANELS ===== -->
+
+            <!-- PROFIL -->
+            <div class="panel active" id="panel-profil">
+                <div class="panel-title">👤 Profil</div>
+                <p>
+                    Halo! Perkenalkan, nama saya <strong>Gemi Ajijah</strong>, biasa dipanggil 
+                    <strong>Gemi</strong>. Saya adalah seorang mahasiswa <strong>Sistem Komputer</strong> 
+                    di Universitas Pamulang PSDKU Serang. Sebelumnya saya menempuh pendidikan di 
+                    <strong>SMK jurusan Multimedia</strong>, di mana saya belajar tentang desain grafis, 
+                    editing video, fotografi, animasi, dan pengembangan konten digital.
+                </p>
+                <p>
+                    Selama <strong>2 bulan</strong> saya menjalani Praktik Kerja Lapangan (PKL) di 
+                    <strong>Dinas Tenaga Kerja dan Transmigrasi Kabupaten Serang (Diskertrans)</strong>. 
+                    Di sana saya bertugas di bagian <strong>percetakan Kartu AK-1</strong> (Kartu 
+                    Pencari Kerja) yang melayani masyarakat secara langsung. Pengalaman ini mengajarkan 
+                    saya tentang pentingnya <strong>pelayanan publik</strong> yang ramah, cepat, dan 
+                    akurat, serta bagaimana mengelola data administrasi ketenagakerjaan dengan baik.
+                </p>
+                <p>
+                    Saya memiliki keahlian dalam mengoperasikan <strong>komputer</strong>, 
+                    <strong>Microsoft Word</strong>, <strong>Microsoft Office</strong>, dan 
+                    <strong>editing menggunakan Canva</strong>. Saya juga aktif sebagai anggota 
+                    <strong>UKM Harmoni Serenade (MORE)</strong> di kampus, di mana saya 
+                    mengembangkan hobi <strong>bernyanyi</strong> melalui latihan rutin dan 
+                    pertunjukan. Saya adalah pribadi yang mudah beradaptasi, suka 
+                    <strong>mencari hal baru</strong>, dan selalu bersemangat untuk belajar 
+                    serta berkembang di berbagai bidang.
+                </p>
+            </div>
+
+            <!-- HOBI -->
+            <div class="panel" id="panel-hobi">
+                <div class="panel-title">🎯 Hobi</div>
+                <p>
+                    Saya memiliki dua hobi utama yang sangat saya nikmati dalam keseharian saya:
+                </p>
+                <p>
+                    <strong>🎤 Bernyanyi</strong> — Sejak kecil saya sudah suka bernyanyi. 
+                    Bagi saya, bernyanyi adalah cara untuk mengekspresikan perasaan dan melepas 
+                    penat. Di kampus, saya bergabung dengan UKM Harmoni Serenade (MORE) untuk 
+                    mengembangkan bakat vokal saya. Saya sering tampil di acara kampus dan 
+                    berbagai pertunjukan musik.
+                </p>
+                <p>
+                    <strong>🔍 Mencari Hal Baru</strong> — Saya adalah pribadi yang selalu 
+                    penasaran dan ingin mencoba hal-hal baru. Baik itu belajar keterampilan 
+                    baru, menjelajahi tempat baru, atau mencoba makanan baru — saya percaya 
+                    setiap pengalaman baru membawa pelajaran berharga yang bisa membuat saya 
+                    tumbuh menjadi pribadi yang lebih baik.
+                </p>
+            </div>
+
+            <!-- KEAHLIAN -->
+            <div class="panel" id="panel-skill">
+                <div class="panel-title">⚡ Keahlian</div>
+                <p>
+                    Berikut adalah keahlian yang saya miliki dan terus kembangkan:
+                </p>
+                <div class="tags">
+                    <span class="tag">💻 Komputer</span>
+                    <span class="tag">📄 Microsoft Word</span>
+                    <span class="tag">📊 Microsoft Office</span>
+                    <span class="tag">🎨 Canva (Editing)</span>
+                    <span class="tag">📋 Administrasi</span>
+                    <span class="tag">🤝 Pelayanan Publik</span>
+                    <span class="tag">🎤 Vokal / Bernyanyi</span>
+                    <span class="tag">📝 Desain Grafis</span>
+                </div>
+                <p style="margin-top:12px;">
+                    Saya menguasai operasi <strong>komputer</strong> dengan baik, termasuk 
+                    <strong>Microsoft Word</strong> untuk pengolahan dokumen dan surat-menyurat, 
+                    <strong>Microsoft Office</strong> secara umum untuk pekerjaan administrasi 
+                    perkantoran, serta <strong>Canva</strong> untuk kebutuhan editing dan desain 
+                    grafis. Pengalaman PKL saya di Diskertrans juga membekali saya dengan kemampuan 
+                    <strong>administrasi</strong> dan <strong>pelayanan publik</strong> yang 
+                    profesional.
+                </p>
+            </div>
+
+            <!-- PENDIDIKAN -->
+            <div class="panel" id="panel-pend">
+                <div class="panel-title">🎓 Pendidikan</div>
+                <p>Berikut adalah riwayat pendidikan yang pernah saya tempuh:</p>
+                <div class="tl-item">
+                    <h4>S1 Sistem Komputer</h4>
+                    <div class="tl-meta">2024 — Sekarang</div>
+                    <div class="tl-inst">Universitas Pamulang PSDKU Serang — Fakultas Ilmu Komputer</div>
+                    <p>
+                        Saat ini saya sedang menempuh pendidikan S1 di Program Studi Sistem Komputer. 
+                        Saya mempelajari berbagai mata kuliah yang berkaitan dengan komputer, seperti 
+                        arsitektur komputer, jaringan, pemrograman dasar, sistem operasi, dan 
+                        manajemen basis data. Saya berkomitmen untuk menyelesaikan studi dengan 
+                        hasil terbaik.
+                    </p>
+                </div>
+                <div class="tl-item">
+                    <h4>SMK Jurusan Multimedia</h4>
+                    <div class="tl-meta">2020 — 2023</div>
+                    <div class="tl-inst">Sekolah Menengah Kejuruan</div>
+                    <p>
+                        Selama di SMK saya mengambil jurusan Multimedia. Saya mempelajari berbagai 
+                        keterampilan kreatif seperti desain grafis menggunakan Adobe Photoshop dan 
+                        CorelDRAW, editing video menggunakan Adobe Premiere Pro, fotografi, 
+                        animasi 2D dan 3D, serta pengembangan konten digital untuk media sosial 
+                        dan website. Saya juga mendapatkan sertifikat LSP (Lembaga Sertifikasi 
+                        Profesi) di bidang Multimedia.
+                    </p>
+                </div>
+            </div>
+
+            <!-- PKL -->
+            <div class="panel" id="panel-pkl">
+                <div class="panel-title">💼 Pengalaman PKL</div>
+                <p>
+                    Pengalaman Praktik Kerja Lapangan (PKL) selama <strong>2 bulan</strong> 
+                    merupakan salah satu momen paling berharga dalam perjalanan saya.
+                </p>
+                <div class="tl-item">
+                    <h4>Pelayanan Publik — Percetakan Kartu AK-1</h4>
+                    <div class="tl-meta">2022 · 2 Bulan</div>
+                    <div class="tl-inst">Dinas Tenaga Kerja dan Transmigrasi Kabupaten Serang</div>
+                    <ul>
+                        <li>
+                            Melayani masyarakat yang datang untuk membuat dan mencetak 
+                            <strong>Kartu AK-1</strong> (Kartu Pencari Kerja), yaitu kartu 
+                            resmi yang diperlukan oleh pencari kerja untuk melamar pekerjaan 
+                            di berbagai perusahaan.
+                        </li>
+                        <li>
+                            Memberikan <strong>pelayanan publik</strong> yang cepat, ramah, 
+                            dan akurat kepada setiap pencari kerja yang datang, memastikan 
+                            data mereka tercatat dengan benar dan Kartu AK-1 selesai tepat waktu.
+                        </li>
+                        <li>
+                            Mengelola <strong>data administrasi ketenagakerjaan</strong> 
+                            termasuk input data pencari kerja ke dalam sistem, verifikasi 
+                            kelengkapan dokumen persyaratan, dan pengarsipan data secara 
+                            sistematis untuk memudahkan pencarian data di kemudian hari.
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- ORGANISASI -->
+            <div class="panel" id="panel-org">
+                <div class="panel-title">🎵 Organisasi</div>
+                <p>
+                    Selain akademik, saya juga aktif dalam kegiatan organisasi di kampus 
+                    untuk mengembangkan soft skill dan menyalurkan minat saya di bidang seni.
+                </p>
+                <div class="tl-item">
+                    <h4>UKM Harmoni Serenade (MORE)</h4>
+                    <div class="tl-meta">2025 — 2028</div>
+                    <div class="tl-inst">Universitas Pamulang PSDKU Serang</div>
+                    <p>
+                        Saya bergabung sebagai <strong>anggota vokal</strong> di Unit Kegiatan 
+                        Mahasiswa bidang seni musik yang bernama Harmoni Serenade (MORE). 
+                        Di sini saya mengembangkan hobi <strong>bernyanyi</strong> secara lebih 
+                        serius melalui latihan rutin setiap minggu, mengikuti berbagai 
+                        <strong>pertunjukan kampus</strong> seperti acara wisuda, dies natalis, 
+                        dan festival musik mahasiswa. Organisasi ini juga mengajarkan saya 
+                        tentang kerja sama tim, disiplin, dan manajemen waktu.
+                    </p>
+                </div>
+            </div>
+
+            <!-- INFORMASI -->
+            <div class="panel" id="panel-info">
+                <div class="panel-title">📌 Informasi</div>
+                <p>Informasi lengkap tentang sertifikat, bahasa, dan domisili saya:</p>
+                <div class="info-row">
+                    <span class="lbl">🏅 Sertifikat</span>
+                    <span><strong>LSP (Lembaga Sertifikasi Profesi)</strong> — Sertifikat kompetensi 
+                    di bidang Multimedia yang diperoleh saat SMK. Sertifikat ini diakui secara 
+                    nasional sebagai bukti kompetensi profesional di bidang multimedia.</span>
+                </div>
+                <div class="info-row">
+                    <span class="lbl">🌐 Bahasa</span>
+                    <span><strong>Bahasa Indonesia</strong> — Aktif (Native). Saya menggunakan 
+                    bahasa Indonesia sehari-hari baik secara lisan maupun tulisan dengan baik 
+                    dan benar. Saya juga memiliki pengetahuan dasar bahasa Inggris.</span>
+                </div>
+                <div class="info-row">
+                    <span class="lbl">📍 Alamat</span>
+                    <span>KP. Turus Kulon RT 004 RW 003, Kelurahan Tegalsari, 
+                    Kecamatan Walantaka, Kota Serang, Provinsi Banten.</span>
+                </div>
+            </div>
+
+            <!-- KONTAK -->
+            <div class="panel" id="panel-kontak">
+                <div class="panel-title">📞 Kontak</div>
+                <p>
+                    Jika Anda tertarik untuk mengenal saya lebih lanjut atau ingin 
+                    berdiskusi tentang peluang kerja sama, silakan hubungi saya melalui 
+                    kontak di bawah ini:
+                </p>
+                <div class="info-row">
+                    <span class="lbl">📱 Telepon</span>
+                    <span><strong>0838-1371-6502</strong> — Saya bisa dihubungi 
+                    melalui telepon atau WhatsApp. Silakan hubungi saya pada jam kerja 
+                    untuk respon yang lebih cepat.</span>
+                </div>
+                <div class="info-row">
+                    <span class="lbl">✉️ Email</span>
+                    <span><strong>gemiajijah054@gmail.com</strong> — Email utama yang 
+                    selalu saya cek setiap hari. Silakan kirim pesan untuk keperluan 
+                    formal, surat-menyurat, atau dokumen digital.</span>
+                </div>
+                <div class="info-row">
+                    <span class="lbl">📍 Domisili</span>
+                    <span>Serang, Banten — Saya berdomisili di Kota Serang dan siap 
+                    untuk kesempatan kerja atau magang di wilayah Serang, Tangerang, 
+                    atau Jakarta.</span>
+                </div>
+            </div>
+
+            <div class="footer">© 2026 Gemi Ajijah · Klik icon untuk lihat informasi ✿</div>
+
+        </div>
+    </div>
+
+    <script>
+        function showPanel(id) {
+            document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+            document.getElementById(id).classList.add('active');
+        }
+
+        (function() {
+            const body = document.body;
+            const darkBtn = document.getElementById('darkBtn');
+
+            if (localStorage.getItem('cvDark') === '1') {
+                body.classList.add('dark');
+                darkBtn.textContent = '☀️';
+            }
+
+            darkBtn.addEventListener('click', function() {
+                body.classList.toggle('dark');
+                const isDark = body.classList.contains('dark');
+                localStorage.setItem('cvDark', isDark ? '1' : '0');
+                darkBtn.textContent = isDark ? '☀️' : '🌙';
+            });
+
+            document.getElementById('printBtn').addEventListener('click', () => window.print());
+            document.getElementById('topBtn').addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+
+            document.addEventListener('keydown', e => {
+                if ((e.key === 'd' || e.key === 'D') && !e.ctrlKey && !e.metaKey && !e.altKey) darkBtn.click();
+            });
+        })();
+    </script>
+
+</body>
+</html>
